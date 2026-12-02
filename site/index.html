@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare for the Java Engineering Interview Kit: environment setup, application architecture, synthetic ledger model, REST API, and candidate exercises.">
+  <meta name="theme-color" content="#102a36">
+  <title>Candidate Guide · Java Engineering Interview Kit</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=preparation-1">
+  <script src="guide.js?v=preparation-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Java Engineering Interview Kit home"><span class="brand-mark" aria-hidden="true">JL</span><span>Java Engineering<br><strong>Interview Kit</strong></span></a>
+    <div class="topbar-right"><span class="version">Before your interview</span></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+  </header>
+  <aside class="sidebar" id="sidebar" aria-label="Guide contents">
+    <span class="nav-label">THE CANDIDATE HANDBOOK</span>
+    <nav aria-label="On this page">
+      <a href="#overview" aria-current="location">Welcome</a>
+      <a href="#prepare">Before the interview</a>
+      <a href="#run">When the interview starts</a>
+      <a href="#architecture">Application architecture</a>
+      <a href="#domain">The ledger model</a>
+      <a href="#api">REST API</a>
+      <a href="#exercises">Your exercises</a>
+      <a href="#session">During the interview</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+    <div class="sidebar-note"><span class="nav-label">THE GOAL</span><p>Make a focused change.<br>Test it. Explain your reasoning.</p><span>You are not expected to finish every exercise.</span></div>
+  </aside>
+  <main id="main">
+    <section id="overview" class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow">JAVA 21 / SPRING BOOT / SYNTHETIC DATA</div>
+      <h1 id="hero-title">The Investment<br>Ledger Challenge.</h1>
+      <p class="hero-intro">A small backend. Real engineering decisions.<br>Prepare your tools and understand the application before your interview.</p>
+      <div class="hero-actions"><a class="button button-light" href="#prepare">Prepare your environment</a><a class="button button-outline" href="#architecture">Explore the architecture</a></div>
+      <div class="hero-facts"><div><strong>60 minutes</strong><span>Typical adaptive session</span></div><div><strong>12 options</strong><span>About 3 assigned per session</span></div><div><strong>No Docker needed</strong><span>H2 is the default database</span></div></div>
+      <span class="hero-grid" aria-hidden="true"></span>
+    </section>
+    <div class="content">
+      <div class="intro-note"><span class="note-label">PREPARE NOW · CODE DURING THE INTERVIEW</span><p>You will improve an existing Java application, not build a project from scratch. Use this page to prepare your tools and understand the design. Your interviewer will provide repository access, the starting revision, and your assigned exercises when the interview begins. No project checkout or exercise implementation is expected beforehand.</p></div>
+
+      <section id="prepare" aria-labelledby="prepare-title">
+        <div class="section-heading"><span class="eyebrow">GET READY</span><h2 id="prepare-title">Before the interview</h2><p>A little preparation keeps the interview focused on engineering.</p></div>
+        <div class="prerequisites">
+          <article><span class="item-label">RUNTIME</span><h3>A full JDK 21</h3><p>Install Java 21 including <code>javac</code>. Your terminal, IDE project SDK, and Gradle JVM should all use JDK 21.</p></article>
+          <article><span class="item-label">WORKSPACE</span><h3>Git and your editor</h3><p>Install Git and use a Java-capable editor you know. Have your GitHub account ready for the invitation provided at the start of the interview.</p></article>
+          <article><span class="item-label">CONNECTION</span><h3>A reliable connection</h3><p>The first project build will download Gradle and public dependencies after access is provided. Tell your interviewer in advance about network or proxy restrictions.</p></article>
+        </div>
+        <div class="code-block"><div class="code-header"><span>Check your tools · any platform</span><button type="button" class="copy-button" data-copy="tool-check">Copy</button></div><pre><code id="tool-check">git --version
+java -version
+javac -version</code></pre></div>
+        <p>Both Java commands should report <strong>21</strong>. If <code>JAVA_HOME</code> is set, it must point to the JDK 21 directory; your <code>PATH</code> must resolve its <code>bin</code> directory. Reopen the terminal after changing it.</p>
+        <div class="callout"><strong>Keep the setup small.</strong><p>You do not need a separate Gradle or Maven installation, a PostgreSQL server, a cloud account, or custom database credentials. The Gradle Wrapper and in-memory H2 database are already configured. Docker is optional unless database-specific work is assigned.</p></div>
+        <p>Confirm the interview duration and AI policy with your interviewer. Share tool setup problems, network restrictions, or accommodation needs before the session.</p>
+      </section>
+
+      <section id="run" aria-labelledby="run-title">
+        <div class="section-heading"><span class="eyebrow">ACCESS AT THE START</span><h2 id="run-title">When the interview starts</h2><p>Your interviewer will guide the project handoff and environment check.</p></div>
+        <ol class="process-list"><li><strong>Receive access.</strong> The interviewer provides the repository invitation or checkout details and the exact starting revision.</li><li><strong>Open and verify the starter.</strong> Follow the repository README together to import the project, run the baseline tests, and start the application.</li><li><strong>Confirm the assignment.</strong> Review approximately three selected exercises and the agreed AI policy before making changes.</li></ol>
+        <div class="callout"><strong>No checkout needed before the session.</strong><p>This page is for preparation. Repository links, project downloads, and exercise execution commands are provided through the interview handoff.</p></div>
+        <div class="callout callout-amber"><strong>Some failures are the assignment.</strong><p>The starter's baseline tests are expected to pass. Selected exercise checks intentionally fail until the assigned work is completed; your interviewer will explain the distinction.</p></div>
+      </section>
+
+      <section id="architecture" aria-labelledby="architecture-title">
+        <div class="section-heading"><span class="eyebrow">FIND YOUR WAY AROUND</span><h2 id="architecture-title">One application. Clear layers.</h2><p>A layered modular monolith using conventional Spring Boot patterns.</p></div>
+        <figure class="technical-diagram" id="application-architecture-diagram">
+          <div class="diagram-toolbar"><strong>Application architecture</strong><a href="diagrams/application-architecture.svg" target="_blank" rel="noopener">Open full-size diagram</a></div>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable application architecture"><img class="diagram-image diagram-application-architecture" src="diagrams/application-architecture.svg" width="1250" height="780" loading="lazy" alt="Baseline request flow through validation, controllers, transactional services, repositories and the database; Flyway and centralized error handling are shown separately."></div>
+          <figcaption>The service layer owns the baseline write transaction. H2 is embedded; optional PostgreSQL is a separate process. Exercise profiles are isolated from the ordinary baseline. Scroll horizontally for detail, or open the standalone SVG to zoom.</figcaption>
+        </figure>
+        <p>Controllers bind requests into typed DTOs. Services perform use cases and establish transactions. Repositories issue client-scoped database queries. Responses use DTOs rather than exposing JPA entities.</p>
+        <div class="table-wrap" role="region" aria-label="Java package responsibilities" tabindex="0"><table><thead><tr><th>Package under <code>com.interview.ledger</code></th><th>What belongs here</th></tr></thead><tbody>
+          <tr><td><code>controller</code></td><td>HTTP routes, request binding, status codes, creation responses.</td></tr>
+          <tr><td><code>dto</code></td><td>Typed request/response records and request constraints.</td></tr>
+          <tr><td><code>service</code></td><td>Use cases, client scoping, financial behavior, transaction boundaries.</td></tr>
+          <tr><td><code>repository</code></td><td>Spring Data persistence and scoped queries.</td></tr>
+          <tr><td><code>model</code></td><td>Core JPA entities, enums, and the S3 period scaffold.</td></tr>
+          <tr><td><code>exception</code></td><td>Centralized ProblemDetail responses and validation errors.</td></tr>
+          <tr><td><code>configuration</code></td><td>OpenAPI metadata.</td></tr>
+          <tr><td><code>exercise</code></td><td>Isolated exercise variants and direct junior service helpers.</td></tr>
+        </tbody></table></div>
+        <div class="callout"><strong>Variant profiles keep tasks independent.</strong><p>Run one HTTP exercise profile at a time. M3/S1/S2 expose isolated routes; S3 additionally routes canonical financial writes through its exercise service. The default application keeps its normal behavior. The S3 ReportingPeriod scaffold starts empty, and durable S1 idempotency persistence is candidate work.</p></div>
+        <h3>What happens when a transaction is created?</h3>
+        <figure class="technical-diagram" id="transaction-sequence-diagram">
+          <div class="diagram-toolbar"><strong>Financial write and audit sequence</strong><a href="diagrams/transaction-sequence.svg" target="_blank" rel="noopener">Open full-size diagram</a></div>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable financial write and audit sequence"><img class="diagram-image diagram-transaction-sequence" src="diagrams/transaction-sequence.svg" width="1380" height="940" loading="lazy" alt="The validated request reaches the service transaction proxy; scoped checks and financial/audit inserts commit before 201 is returned. A failure rolls back both writes."></div>
+          <figcaption>This shows the existing working baseline, not the deliberately defective M3 variant. It does not prescribe an S1 idempotency or S3 locking solution. Scroll horizontally for detail, or open the standalone SVG to zoom.</figcaption>
+        </figure>
+        <p>Flyway owns schema changes. Hibernate uses <code>ddl-auto: validate</code>. Entities use scalar foreign-key IDs; composite database constraints enforce same-client relationships. The starter avoids custom infrastructure and lazy entity graphs.</p>
+        <div class="callout"><strong>Understand the security boundary.</strong><p>Baseline queries scope records to the client in the URL, but there is no authenticated security context. A client ID in a path is not proof of authorization. Production authentication is outside the starter. S1/S3 provide isolated, unfinished idempotency and period-locking exercises.</p></div>
+      </section>
+
+      <section id="domain" aria-labelledby="domain-title">
+        <div class="section-heading"><span class="eyebrow">UNDERSTAND THE DATA</span><h2 id="domain-title">An investment ledger, simplified.</h2><p>Fictional records. Positive stored amounts. Direction comes from the transaction type.</p></div>
+        <figure class="technical-diagram" id="database-er-diagram">
+          <div class="diagram-toolbar"><strong>Database ER diagram</strong><a href="diagrams/database-er.svg" target="_blank" rel="noopener">Open full-size diagram</a></div>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable database er diagram"><img class="diagram-image diagram-database-er" src="diagrams/database-er.svg" width="1300" height="1410" loading="lazy" alt="Seven Flyway tables with primary keys, foreign keys, cardinalities, monetary/date fields and composite unique tuples. The audit reference is logical, with no SQL foreign key."></div>
+          <figcaption>Solid crow’s-foot connections are database foreign keys (one parent to zero-or-many children); dashed audit linkage is logical only. ReportingPeriod is an empty S3 scaffold. Composite-key notes are tuples, not independent field uniqueness. Scroll horizontally for detail, or open the standalone SVG to zoom.</figcaption>
+        </figure>
+        <details class="diagram-fields"><summary>Read the fields and key constraints as text</summary><div class="table-wrap" role="region" aria-label="Database fields and constraints" tabindex="0"><table><thead><tr><th>Table</th><th>Fields</th><th>Key constraints and notes</th></tr></thead><tbody>
+<tr><td><code>clients</code></td><td>id (PK), name, status</td><td>status is ACTIVE or INACTIVE.</td></tr>
+<tr><td><code>funds</code></td><td>id (PK), client_id (FK), name, description, created_at</td><td>Unique (client_id, name); alternate key (client_id, id).</td></tr>
+<tr><td><code>investors</code></td><td>id (PK), client_id (FK), name, email, created_at</td><td>Unique (client_id, email); alternate key (client_id, id). Email is normalized.</td></tr>
+<tr><td><code>fund_participations</code></td><td>id (PK), client_id, fund_id, investor_id, created_at</td><td>Unique (client_id, fund_id, investor_id). Same-client composite FKs to fund and investor.</td></tr>
+<tr><td><code>ledger_transactions</code></td><td>id (PK), client_id, fund_id, investor_id, transaction_type, amount, transaction_date, description, created_at</td><td>Positive NUMERIC(19,2). FK (client_id, fund_id, investor_id) references an existing participation.</td></tr>
+<tr><td><code>transaction_audits</code></td><td>id (PK), transaction_id (logical reference), operation, created_at</td><td>No transaction FK or cascade deletion. Audit evidence survives deletion.</td></tr>
+<tr><td><code>reporting_periods</code></td><td>id (PK), client_id, fund_id, start_date, end_date, status</td><td>Same-client fund FK; start_date ≤ end_date; OPEN/CLOSED. No completed overlap/locking protection.</td></tr>
+        </tbody></table></div></details>
+        <p class="small-note">Each client_id is a required FK to clients.id. FundParticipation uses two same-client composite FKs; LedgerTransaction has no participation_id column and instead references the participation tuple. IdempotencyRecord is still S1 candidate work and is not part of the diagram.</p>
+        <div class="table-wrap" role="region" aria-label="Transaction directions" tabindex="0"><table><thead><tr><th>Type</th><th>Direction</th><th>Balance effect</th></tr></thead><tbody>
+          <tr><td><code>CONTRIBUTION</code></td><td><span class="direction credit">Credit</span></td><td>Increases</td></tr>
+          <tr><td><code>INTEREST_INCOME</code></td><td><span class="direction credit">Credit</span></td><td>Increases</td></tr>
+          <tr><td><code>DISTRIBUTION</code></td><td><span class="direction debit">Debit</span></td><td>Decreases</td></tr>
+          <tr><td><code>GENERAL_EXPENSE</code></td><td><span class="direction debit">Debit</span></td><td>Decreases</td></tr>
+          <tr><td><code>MANAGEMENT_FEE</code></td><td><span class="direction debit">Debit</span></td><td>Decreases</td></tr>
+        </tbody></table></div>
+        <p>Use <code>BigDecimal</code> throughout. Monetary storage is <code>NUMERIC(19,2)</code>; amounts are positive with at most two fractional digits. USD is the only currency. Calculated balances may be negative. There is no share valuation, currency conversion, external payment processing, or double-entry accounting.</p>
+        <h3>Know the fixtures</h3>
+        <div class="fixture-grid"><article><span class="item-label">CLIENT ALPHA · ID 1</span><h4>Growth Fund &amp; Income Fund</h4><p>Alice Morgan, Bob Carter, and Carol Rivera. Growth Fund (ID 1) holds the exact reporting fixture. Carol participates in Income Fund (ID 2) with no transactions.</p></article><article><span class="item-label">CLIENT BETA · ID 2</span><h4>Infrastructure &amp; Opportunity</h4><p>Daniel Smith and Emma Wilson have separate participations and activity. Their records help make client scoping observable.</p></article></div>
+        <p>The seed contains 2 clients, 4 funds, 5 investors, 5 participations, 8 transactions, and 8 CREATE audits. The additional ReportingPeriod scaffold starts empty for S3. Flyway initializes it once per database. H2 resets when the application JVM exits.</p>
+        <p>Investor email is trimmed and lowercased with <code>Locale.ROOT</code>; uniqueness is per client. Fund names are trimmed, case-sensitive, and unique per client. Keep these rules intact when editing the application.</p>
+      </section>
+
+      <section id="api" aria-labelledby="api-title">
+        <div class="section-heading"><span class="eyebrow">EXPLORE THE SURFACE</span><h2 id="api-title">The REST API</h2><p>During the interview, Swagger on your running local application provides request and response schemas. Review this API overview to understand the application beforehand.</p></div>
+        <p>Below, <code>{client}</code>, <code>{fund}</code>, <code>{investor}</code>, and <code>{transaction}</code> are numeric IDs.</p>
+        <div class="table-wrap" role="region" aria-label="REST endpoints" tabindex="0"><table class="api-table"><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody>
+          <tr><td><span class="method">GET</span></td><td><code>/api/clients</code></td><td>List clients</td></tr>
+          <tr><td><span class="method">GET</span></td><td><code>/api/clients/{client}</code></td><td>Read a client</td></tr>
+          <tr><td><span class="method">GET / POST</span></td><td><code>/api/clients/{client}/funds</code></td><td>List / create funds</td></tr>
+          <tr><td><span class="method">GET</span></td><td><code>/api/clients/{client}/funds/{fund}</code></td><td>Read a fund</td></tr>
+          <tr><td><span class="method">GET / POST</span></td><td><code>/api/clients/{client}/investors</code></td><td>List / create investors (J2)</td></tr>
+          <tr><td><span class="method">GET</span></td><td><code>/api/clients/{client}/investors/{investor}</code></td><td>Read an investor</td></tr>
+          <tr><td><span class="method">POST</span></td><td><code>/api/clients/{client}/funds/{fund}/investors/{investor}</code></td><td>Create participation</td></tr>
+          <tr><td><span class="method">GET</span></td><td><code>/api/clients/{client}/funds/{fund}/investors</code></td><td>List participating investors</td></tr>
+          <tr><td><span class="method">GET</span></td><td><code>/api/clients/{client}/investors/{investor}/funds</code></td><td>List participating funds</td></tr>
+          <tr><td><span class="method">GET / POST</span></td><td><code>/api/clients/{client}/transactions</code></td><td>List / create transactions</td></tr>
+          <tr><td><span class="method">GET</span></td><td><code>/api/clients/{client}/transactions/{transaction}</code></td><td>Read a transaction</td></tr>
+          <tr><td><span class="method">GET</span></td><td><code>/api/clients/{client}/funds/{fund}/report?from=2026-03-01&amp;to=2026-03-31</code></td><td>Fund report (M2)</td></tr>
+        </tbody></table></div>
+        <p>Successful reads use 200; normal creation uses 201 and a Location. Invalid requests use 400, unavailable or cross-client resources use 404, and duplicates or missing participation use 409. J2 intentionally violates parts of that contract. A valid M2 report returns 501 until implemented. Financial update/delete endpoints and database pagination are not implemented.</p>
+      </section>
+
+      <section id="exercises" aria-labelledby="exercises-title">
+        <div class="section-heading"><span class="eyebrow">MAKE ONE FOCUSED CHANGE</span><h2 id="exercises-title">Your exercises</h2><p>Choose from a bank of six junior, three mid-level, and three senior options. Expect about three assigned tasks per session, not all twelve.</p></div>
+        <p>Review these exercise overviews to understand the range of tasks. Your interviewer provides the full specifications, starting code, and test commands with repository access when the session begins. Do not implement them beforehand.</p>
+        <div class="bank-toolbar">
+          <div class="exercise-filters" role="group" aria-label="Filter exercises by level"><button type="button" data-level-filter="all" aria-pressed="true">All 12</button><button type="button" data-level-filter="junior" aria-pressed="false">Junior · 6</button><button type="button" data-level-filter="mid-level" aria-pressed="false">Mid-level · 3</button><button type="button" data-level-filter="senior" aria-pressed="false">Senior · 3</button></div>
+          <div class="session-shortlist"><div><strong>Session shortlist <span id="session-count">0 of 3 selected</span></strong><p id="session-selection">Choose the IDs assigned by your interviewer.</p></div><div class="session-actions"><button type="button" id="copy-session" disabled>Copy assignment link</button><button type="button" id="clear-session" disabled>Clear</button></div><input type="text" id="assignment-url" aria-label="Shareable assignment link" readonly hidden></div>
+          <p class="small-note" id="selection-status" role="status" aria-live="polite">Shortlist up to three tasks. Nothing is submitted; the interviewer makes the actual assignment.</p>
+        </div>
+        <details class="exercise" id="exercise-J1" data-exercise="J1" data-level="junior" open><summary><span class="exercise-id">J1</span><span class="exercise-heading"><strong>Financial balance calculation</strong><span>Junior · about 10 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="J1"> Add J1 to session shortlist</label></div>
+          <p>The existing <code>BalanceService.calculate</code> incorrectly adds every positive amount. Correct the balance calculation using each transaction's direction.</p>
+          <ul><li>Contributions and interest increase the balance; distributions, expenses, and fees decrease it.</li><li>Use BigDecimal, handle an empty list as 0.00, and permit negative balances.</li><li>Add or improve unit tests. This exercise does not require persistence or a balance endpoint.</li></ul>
+          <div class="table-wrap" role="region" aria-label="J1 example results" tabindex="0"><table><thead><tr><th>Example</th><th>Expected balance</th></tr></thead><tbody><tr><td>No transactions</td><td>0.00</td></tr><tr><td>Contribution 1000.00</td><td>1000.00</td></tr><tr><td>Contribution 1000.00 + distribution 200.00</td><td>800.00</td></tr><tr><td>General expense 50.00</td><td>-50.00</td></tr></tbody></table></div>
+
+        </div></details>
+        <details class="exercise" id="exercise-J2" data-exercise="J2" data-level="junior"><summary><span class="exercise-id">J2</span><span class="exercise-heading"><strong>Investor request validation</strong><span>Junior · about 10 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="J2"> Add J2 to session shortlist</label></div>
+          <p>Improve investor creation: the starter accepts blank names and invalid emails and returns 200 without a Location after success.</p>
+          <ul><li>Name and email are required; names cannot be blank and email must be valid and nonblank.</li><li>Invalid input returns 400 ProblemDetail and persists no investor.</li><li>Successful creation returns 201 with a Location pointing to the investor's GET resource.</li><li>Preserve normalized-email uniqueness within a client (409), existing size limits, and client scoping (404 for unavailable resources).</li></ul>
+          <p>Start with <code>CreateInvestorRequest</code>, <code>InvestorController</code>, and the centralized error handler. Cover valid, missing, blank, invalid-email, and duplicate scenarios with MockMvc and rejected-input row-count checks.</p>
+
+        </div></details>
+        <details class="exercise" id="exercise-J3" data-exercise="J3" data-level="junior"><summary><span class="exercise-id">J3</span><span class="exercise-heading"><strong>Transaction summaries by type</strong><span>Junior · about 10–15 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="J3"> Add J3 to session shortlist</label></div>
+<p><code>TransactionSummaryService.summarize</code> currently returns zero-filled buckets and ignores its input.</p><ul><li>Return every transaction type in enum order, with its count and total positive stored amount.</li><li>Missing types and empty input have count 0 and amount 0.00.</li><li>Use BigDecimal. Debit buckets still contain positive amounts; this is a summary, not a signed balance.</li><li>Contributions 100.10 and 0.20 produce count 2 and total 100.30. Preserve the input list and add focused tests.</li></ul>
+
+</div></details>
+        <details class="exercise" id="exercise-J4" data-exercise="J4" data-level="junior"><summary><span class="exercise-id">J4</span><span class="exercise-heading"><strong>Consistent money display</strong><span>Junior · about 10 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="J4"> Add J4 to session shortlist</label></div>
+<p><code>MoneyFormatter.format</code> currently concatenates the raw amount. Produce an exact, locale-independent display without float/double conversion.</p><ul><li>Prefix with <code>USD </code>, use US-style thousands grouping, and show exactly two fractional digits.</li><li>Examples: <code>USD 0.00</code>, <code>USD 1,000.00</code>, <code>USD 1.50</code>, <code>USD -50.00</code>.</li><li>Preserve full NUMERIC(19,2) precision and work when the machine locale changes.</li><li>Inputs are valid non-null values with at most two fractional digits. Do not round or change persisted data.</li></ul>
+
+</div></details>
+        <details class="exercise" id="exercise-J5" data-exercise="J5" data-level="junior"><summary><span class="exercise-id">J5</span><span class="exercise-heading"><strong>Transaction lookup and HTTP 404</strong><span>Junior · about 10 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="J5"> Add J5 to session shortlist</label></div>
+<p>The isolated lookup returns null for missing records, producing an empty 200 response.</p><p><code>GET /api/exercises/j5/clients/{clientId}/transactions/{transactionId}</code></p><ul><li>Return a DTO and 200 for an existing scoped transaction.</li><li>Return 404 ProblemDetail for an unknown transaction, foreign-client transaction, or unknown client.</li><li>Keep client-scoped queries and use the existing centralized error handling.</li><li>Leave the working baseline endpoint intact and add a meaningful MockMvc test.</li></ul>
+
+</div></details>
+        <details class="exercise" id="exercise-J6" data-exercise="J6" data-level="junior"><summary><span class="exercise-id">J6</span><span class="exercise-heading"><strong>Deterministic transaction ordering</strong><span>Junior · about 10 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="J6"> Add J6 to session shortlist</label></div>
+<p><code>TransactionOrderingService.order</code> currently sorts by amount. Repair its ordering contract.</p><ul><li>Sort by transactionDate ascending, then numeric ID ascending for ties.</li><li>Retain every record, accept immutable lists, and leave the input unchanged.</li><li>Handle empty lists. IDs and dates are valid and non-null.</li><li>A February transaction precedes a March transaction regardless of amount. For a shared date, ID 1 precedes ID 2.</li></ul>
+
+</div></details>
+        <details class="exercise" id="exercise-M1" data-exercise="M1" data-level="mid-level"><summary><span class="exercise-id">M1</span><span class="exercise-heading"><strong>Transaction search and pagination</strong><span>Mid-Level · about 15–20 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="M1"> Add M1 to session shortlist</label></div>
+<p>Implement <code>TransactionSearchExercise</code>, which currently returns 501 after checking the client.</p><p><code>GET /api/clients/{clientId}/transactions/search</code></p><ul><li>Optional fundId, investorId, transactionType, from, to, page and size filters combine with AND.</li><li>Dates are inclusive; either boundary may be supplied. Reversed ranges return 400.</li><li>Use zero-based pages (default 0), size default 20, and size limits 1–100. Reject invalid pagination.</li><li>Always scope by client; a foreign-client filter returns no records. Sort by date, then ID.</li><li>Return Page&lt;TransactionView&gt; with content and page metadata. Perform pagination in the database, not by slicing a loaded list.</li></ul>
+
+</div></details>
+        <details class="exercise" id="exercise-M2" data-exercise="M2" data-level="mid-level"><summary><span class="exercise-id">M2</span><span class="exercise-heading"><strong>Fund financial reporting</strong><span>Mid-level · about 20 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="M2"> Add M2 to session shortlist</label></div>
+          <p>Implement <code>ReportingService.report</code> for a client's fund and an inclusive date range. This must work independently of J1's defective BalanceService.</p>
+          <ul><li>Opening balance includes signed transactions strictly before <code>from</code>.</li><li>Period credits and debits include both boundaries. Net movement is credits minus debits; closing balance is opening balance plus net movement.</li><li>Exclude activity after <code>to</code>. Scope every query to client and fund.</li><li>Require both dates; reject reversed ranges with 400 and unavailable or cross-client funds with 404. A valid empty fund returns zero totals.</li><li>Use BigDecimal. Add boundary, empty, and client-scoping tests. Discuss the query and memory cost of your design.</li></ul>
+          <p>For Growth Fund (client 1, fund 1), March 2026 has these public expected totals:</p>
+          <div class="code-block"><div class="code-header"><span>March fixture · expected response fields</span><button type="button" class="copy-button" data-copy="report-example">Copy</button></div><pre><code id="report-example">{
+  "fundId": 1,
+  "from": "2026-03-01",
+  "to": "2026-03-31",
+  "openingBalance": 1000.00,
+  "totalCredits": 550.00,
+  "totalDebits": 225.00,
+  "netMovement": 325.00,
+  "closingBalance": 1325.00
+}</code></pre></div>
+          <p>Income Fund (client 1, fund 2) is the zero-transaction fixture. Prefer database aggregation for scalable work; explain the trade-offs of a correct in-memory implementation. Do not hardcode fixture totals.</p>
+
+        </div></details>
+        <details class="exercise" id="exercise-M3" data-exercise="M3" data-level="mid-level"><summary><span class="exercise-id">M3</span><span class="exercise-heading"><strong>Transaction atomicity</strong><span>Mid-Level · about 15 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="M3"> Add M3 to session shortlist</label></div>
+<p><code>AtomicityExerciseService.create</code> currently commits the financial and audit repository operations separately.</p><p><code>POST /api/exercises/m3/clients/{clientId}/transactions</code></p><ul><li>Success persists one financial record and its CREATE audit, returning 201 and a transaction Location.</li><li>An audit failure must roll back the financial record.</li><li>Preserve input, client, active-status, and participation guards.</li><li>Explain the Spring transaction/proxy boundary and demonstrate rollback without a wrapping test transaction.</li></ul><p>The normal transaction endpoint remains atomic. Repair this isolated variant.</p>
+
+</div></details>
+        <details class="exercise" id="exercise-S1" data-exercise="S1" data-level="senior"><summary><span class="exercise-id">S1</span><span class="exercise-heading"><strong>Concurrent-safe idempotency</strong><span>Senior · about 25–30 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="S1"> Add S1 to session shortlist</label></div>
+<p>The key-bearing write currently ignores its key and creates a new transaction on every retry.</p><p><code>POST /api/exercises/s1/clients/{clientId}/transactions</code> with <code>Idempotency-Key</code>.</p><ul><li>Same key and payload replay the original 201 response, transaction ID, body, and Location. Different payload returns 409.</li><li>Scope opaque keys by client and operation; they must be nonblank and at most 120 characters.</li><li>Concurrent duplicates across application instances create exactly one financial record.</li><li>Failed operations cannot leave successful replay state or permanently prevent a valid retry.</li><li>Add durable idempotency persistence and tests. A process-local cache or lock is insufficient.</li></ul><p>PostgreSQL examples send concurrent requests to two independent application contexts sharing one database. Explain durability, constraints, fingerprints, transactions, and failure recovery.</p>
+
+</div></details>
+        <details class="exercise" id="exercise-S2" data-exercise="S2" data-level="senior"><summary><span class="exercise-id">S2</span><span class="exercise-heading"><strong>Trusted-principal tenant isolation</strong><span>Senior · about 20 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="S2"> Add S2 to session shortlist</label></div>
+<p>The isolated fund lookup resolves a trusted test identity, then incorrectly ignores authenticated ownership and path scope.</p><p><code>GET /api/exercises/s2/clients/{clientId}/funds/{fundId}</code></p><ul><li>Use the authenticated servlet Principal, never a caller-supplied client header or path as proof of identity.</li><li>Require the path client to match the authenticated client and issue scoped fund queries.</li><li>Own-client funds return 200. Unknown/foreign funds or a mismatched client path return 404.</li><li>Unauthenticated or unrecognized identities return 401. Explain authentication versus authorization and test both tenants.</li></ul>
+<p>This fixture uses a trusted servlet Principal supplied by MockMvc tests. A header cannot establish identity; unauthenticated manual HTTP requests return 401. No external provider is required.</p>
+
+</div></details>
+        <details class="exercise" id="exercise-S3" data-exercise="S3" data-level="senior"><summary><span class="exercise-id">S3</span><span class="exercise-heading"><strong>Reporting period locking</strong><span>Senior · about 30 minutes</span></span><span class="expand-label" aria-hidden="true">Details</span></summary><div class="exercise-body"><div class="exercise-assignment"><label><input type="checkbox" class="exercise-pick" value="S3"> Add S3 to session shortlist</label></div>
+<p>The ReportingPeriod scaffold supports OPEN/CLOSED state but currently ignores closed periods and does not coordinate overlapping closes or financial writes.</p><ul><li>Dates are inclusive and reversed ranges return 400. Closing overlapping periods for the same fund returns 409.</li><li>Closed periods reject create, update, and delete financial writes with 409.</li><li>Updates must check both the existing and proposed fund/date. Moving out of a closed period remains prohibited.</li><li>Reopening restores allowed writes. Preserve atomic financial/audit changes.</li><li>Coordinate closes and writes using database guarantees. A write may finish before closing; if closing finishes first, an in-range write must be rejected/rolled back.</li></ul><p>While the S3 profile is active, canonical transaction routes delegate to the same exercise service. Public PostgreSQL checks cover close/close and controlled close/write races; they are examples, not an exhaustive concurrency proof.</p>
+
+</div></details>        <p class="small-note">All 12 entries are runnable, intentionally unfinished starters. Ordinary selectors are Docker-free; S1/S3 have separate PostgreSQL checks. Reference implementations and interviewer-only tests remain outside the candidate starter and this guide.</p>
+      </section>
+
+      <section id="session" aria-labelledby="session-title">
+        <div class="section-heading"><span class="eyebrow">WORK TOGETHER</span><h2 id="session-title">During the interview</h2><p>The interviewer selects approximately three tasks and adapts their scope. Correctness, reasoning, and verification matter more than finishing every implementation.</p></div>
+        <ol class="process-list"><li><strong>Understand the assigned task.</strong> Read the requirements and confirm assumptions before editing.</li><li><strong>Investigate and implement.</strong> Make a focused change, and explain your approach at useful checkpoints. Quiet thinking is fine.</li><li><strong>Test what changed.</strong> Run the selected exercise checks and baseline suite; add meaningful boundary or failure tests.</li><li><strong>Explain the result.</strong> Describe what works, what you verified, and any uncertainty or trade-offs.</li></ol>
+        <h3>Three tasks, chosen for the conversation</h3><p>A junior-focused route could use J1, J2, and J5; a mid-level route could use J3, M1, and M2. A senior-focused route might use J4, M3, and a scoped S1 increment. These are example selections, not a requirement to complete three full implementations. Full senior reliability work may need a longer session or follow-up.</p><h3>Confirm the AI mode in advance</h3>
+        <div class="table-wrap" role="region" aria-label="Proposed interview AI modes" tabindex="0"><table><thead><tr><th>Mode</th><th>Working agreement</th></tr></thead><tbody><tr><td>Independent coding</td><td>Official documentation and conventional IDE completion are allowed. Generative AI assistance is disabled.</td></tr><tr><td>AI-assisted coding</td><td>Generative AI is allowed. You remain responsible for explaining, reviewing, testing, and correcting its output.</td></tr></tbody></table></div>
+        <p>These are proposed interview modes, not an employer policy. Your interviewer communicates the mode and any specific rules before the session. Use only the synthetic records provided; no employer systems, credentials, or customer data are needed.</p>
+      </section>
+
+      <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+        <div class="section-heading"><span class="eyebrow">IF SOMETHING GETS IN THE WAY</span><h2 id="troubleshooting-title">Common setup issues</h2></div>
+        <details class="faq"><summary>Java versions differ between the terminal and editor</summary><p>Check <code>java -version</code>, <code>javac -version</code>, and <code>JAVA_HOME</code>. Select JDK 21 in your editor and its Gradle JVM setting. Reopen your terminal after changing environment variables.</p></details>
+        <details class="faq"><summary>I have not received repository access</summary><p>Access is provided when the interview begins. Before then, prepare the tools listed above and review the architecture, data model, and interview expectations. Contact your interviewer if access is still missing at the start of the session.</p></details>
+        <details class="faq"><summary>My network restricts dependency downloads</summary><p>Tell your interviewer before the session. The first build needs public Gradle and Maven dependencies; agree on a workable setup in advance.</p></details>
+        <details class="faq"><summary>Do I need Docker or a database server?</summary><p>The default starter uses an in-memory H2 database. Docker and PostgreSQL are only needed for explicitly assigned database-specific checks; your interviewer will communicate any additional preparation.</p></details>
+      </section>
+      <footer class="footer"><div class="footer-brand">Java Engineering Interview Kit <span>Pre-interview preparation · V0.2</span></div><p>Original personal project. Entirely synthetic financial data.</p><p>Repository access is provided by your interviewer when the session begins.</p></footer>
+    </div>
+  </main>
+  <div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+</body>
+</html>
